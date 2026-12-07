@@ -57,7 +57,7 @@ const $=id=>document.getElementById(id), money=n=>new Intl.NumberFormat('en-US',
 $('clock').textContent=new Date().toLocaleTimeString();setInterval(()=>$('clock').textContent=new Date().toLocaleTimeString(),1000);
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));});
 function log(msg){let e=$('eventLog');e.innerHTML='<div>'+new Date().toLocaleTimeString()+' · '+esc(msg)+'</div>'+e.innerHTML;e.innerHTML=e.innerHTML.split('</div>').slice(0,7).join('</div>')+'</div>';}
-const workerCode=\`
+const workerCode=`
 let timer=null,interval=60000,symbols=['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT'],busy=false;
 const yahooGroups={
  equity:['SPY','QQQ','DIA','IWM','AAPL','MSFT','NVDA','AMZN','GOOGL','META','TSLA'],
