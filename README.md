@@ -7,7 +7,7 @@ Browser-first open-data research terminal for market monitoring, adaptive workfo
 - **Market monitor:** background Web Worker polls public exchange endpoints while the browser tab is open. Binance is primary; Coinbase public ticker/stat endpoints are fallback for supported pairs. Poll interval and symbols are configurable. No order execution.
 - **Talent intelligence:** qualification-adjusted compensation model with diminishing experience returns, bounded education/certification/portfolio/scope coefficients and location multipliers. Baseline figures are explicitly illustrative until replaced by a connected wage benchmark.
 - **Adaptive job discovery:** builds user-directed search links for LinkedIn, Indeed, Google Jobs and ZipRecruiter. If a permitted job-data adapter is configured, the app can query it for structured postings.
-- **WallT sourcing:** local component/supplier register, technical notes and CSV export. Shared persistence and Revex integration require a server-side adapter.
+- **WallT project sourcing:** create separate design projects, import multi-PDF drawing/specification sets, extract selectable PDF text in-browser, flag likely specification/material lines, review a project-specific BOM with sheet references, search manufacturer/supplier/technical-data sources, record supplier matches and export project BOM / procurement CSVs. Project data is stored locally in browser storage; the PDF binaries themselves are not uploaded or retained. Scanned sheets need OCR; automatic quantity takeoff and server-side Revex synchronization are not yet implemented.
 
 ## Run locally
 
@@ -24,7 +24,7 @@ Alternatively: `npx serve .`
 
 The browser monitor runs only while the page is open. Browsers can throttle background tabs and stop workers when the tab closes or the device sleeps. For always-on monitoring, run a server-side worker on a machine or cloud instance that remains online.
 
-## Optional salary / jobs adapter
+## WallT PDF sourcing workflow\n\n1. Open **WallT · Project sourcing** and create a project record.\n2. Import its PDF drawing, schedule and specification set. PDF.js extracts selectable text locally; likely specification lines are proposed as BOM rows and tagged with the source filename / sheet page.\n3. Review every candidate, enter quantities and units, and add missing components manually.\n4. Select a BOM item to open manufacturer, technical-data and supplier-pricing searches. Record supplier, price, product URL, review status and compliance notes.\n5. Export the project BOM or consolidated procurement schedule.\n\nThis is not yet a full drawing takeoff engine: image-only/scanned PDFs are flagged for OCR, and detected lines are suggestions rather than verified specifications or quantities. Browser storage is local to that browser/device; use a future secured project API for shared teams and Revex synchronization.\n\n## Optional salary / jobs adapter
 
 In **Data & monitor setup**, configure your own server base URL. The frontend expects these endpoints:
 
